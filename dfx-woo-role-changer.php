@@ -3,7 +3,7 @@
 /**
  * Plugin Name: Membership & User Roles for WooCommerce (Automatic Role Changer)
  * Description: Sync user roles with memberships and subscriptions. Grant access on purchase, revoke on expiry, and restrict your store by role.
- * Version:     20261008
+ * Version:     20261121
  * Author:      David Marín Carreño
  * Author URI:  https://davefx.com
  * Text Domain: dfx-woo-role-changer
@@ -28,7 +28,7 @@
  * write to the Free Software Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301 USA
  *
  * @package   DFX-Woo-Role-Changer
- * @version   20261008
+ * @version   20261121
  * @author    David Marín Carreño <davefx@davefx.com>
  * @copyright Copyright (c) 2020-2025 David Marín Carreño
  * @link      https://davefx.com
@@ -36,7 +36,7 @@
  *
  */
 defined( 'ABSPATH' ) or die( 'No script kiddies please!' );
-const DFX_WOO_ROLE_CHANGER_VERSION = '20261008';
+const DFX_WOO_ROLE_CHANGER_VERSION = '20261121';
 if ( function_exists( 'dfx_woo_role_changer_fs' ) ) {
     dfx_woo_role_changer_fs()->set_basename( false, __FILE__ );
 } else {
@@ -85,6 +85,8 @@ if ( !class_exists( 'DfxWooRoleChanger' ) ) {
 
         public const PLUGIN_DIR_PATH = __DIR__;
 
+        private const MORE_PLUGINS_SECTION = 'dfx_wrc_more_plugins';
+
         public $PLUGIN_DIR_URL;
 
         /**
@@ -126,6 +128,9 @@ if ( !class_exists( 'DfxWooRoleChanger' ) ) {
             // MemberPress bridge. Ships in both builds — it gates itself on
             // MemberPress being present, and on Freemius for its premium parts.
             require_once dirname( __FILE__ ) . '/dfx-woo-role-changer-memberpress.php';
+            // The "More plugins" section. Shared by every DaveFX plugin, and in both
+            // builds; only the newest bundled copy of the library is loaded.
+            require_once dirname( __FILE__ ) . '/libraries/dfx-plugin-showcase/load.php';
         }
 
         function get_plugin_path_with_symlinks() {
@@ -267,6 +272,8 @@ if ( !class_exists( 'DfxWooRoleChanger' ) ) {
                 add_filter( 'plugin_action_links_' . $this->plugin_name, [$this, 'add_settings_link'] );
                 add_action( 'woocommerce_settings_tabs_products', [$this, 'render_settings_tab'] );
                 add_action( 'woocommerce_update_options_products', [$this, 'update_settings'] );
+                add_filter( 'woocommerce_get_sections_products', [$this, 'add_more_plugins_section'] );
+                add_action( 'woocommerce_settings_products', [$this, 'render_more_plugins_section'], 20 );
             }
             add_action( 'before_woocommerce_init', function () {
                 if ( class_exists( \Automattic\WooCommerce\Utilities\FeaturesUtil::class ) ) {
@@ -817,6 +824,28 @@ if ( !class_exists( 'DfxWooRoleChanger' ) ) {
             }
             echo '<a id="dfx_woo_role_changer_settings"></a>';
             woocommerce_admin_fields( $this->get_settings() );
+        }
+
+        /**
+         * Our settings live in WooCommerce → Settings → Products, so the author's
+         * other plugins get a section there, beside General and Inventory.
+         */
+        public function add_more_plugins_section( $sections ) {
+            // Plain text; WC_Settings_Page::output_sections() escapes it.
+            $sections[self::MORE_PLUGINS_SECTION] = dfx_plugin_showcase_label();
+            return $sections;
+        }
+
+        public function render_more_plugins_section() {
+            global $current_section;
+            if ( self::MORE_PLUGINS_SECTION !== $current_section ) {
+                return;
+            }
+            // Nothing to save here.
+            $GLOBALS['hide_save_button'] = true;
+            dfx_plugin_showcase_render( array(
+                'exclude' => 'role-changer',
+            ) );
         }
 
         public function update_settings() {
