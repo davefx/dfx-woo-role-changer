@@ -299,8 +299,8 @@ msgid "Retroactive role sync"
 msgstr "Sincronización retroactiva de perfiles"
 
 #: dfx-woo-role-changer-retroactive.php:235
-msgid "Nothing to sync from: neither MemberPress nor a supported subscription plugin is active."
-msgstr "No hay nada desde donde sincronizar: ni MemberPress ni ningún plugin de suscripciones compatible está activo."
+msgid "Nothing to sync yet: no product grants a role, and neither MemberPress nor a supported subscription plugin is active."
+msgstr "Todavía no hay nada que sincronizar: ningún producto asigna un perfil, y ni MemberPress ni ningún plugin de suscripciones compatible está activo."
 
 #. translators: %d: number of mapped memberships
 #: dfx-woo-role-changer-retroactive.php:250
@@ -311,14 +311,14 @@ msgstr[0] "%d membresía de MemberPress asignada"
 msgstr[1] "%d membresías de MemberPress asignadas"
 
 #: dfx-woo-role-changer-retroactive.php:262
-msgid "No membership has a role mapping yet. Configure one on a membership edit screen first."
-msgstr "Todavía no hay ninguna membresía con perfiles asignados. Configura una primero en la pantalla de edición de una membresía."
+msgid "Nothing to sync yet: no product grants a role and no membership has a role mapping. Configure one first."
+msgstr "Todavía no hay nada que sincronizar: ningún producto asigna un perfil y ninguna membresía tiene perfiles asignados. Configura alguno primero."
 
 #. translators: %s: comma separated list of sources, e.g. "2 mapped MemberPress memberships, WooCommerce Subscriptions"
 #: dfx-woo-role-changer-retroactive.php:272
 #, php-format
-msgid "This aligns every existing user's roles with what they currently hold in: %s. It is safe to run more than once."
-msgstr "Esto alinea los perfiles de todos los usuarios existentes con lo que tienen actualmente en: %s. Se puede ejecutar más de una vez sin problema."
+msgid "This applies the role configuration to every existing user, from: %s. It is safe to run more than once."
+msgstr "Esto aplica la configuración de perfiles a todos los usuarios existentes, a partir de: %s. Se puede ejecutar más de una vez sin problema."
 
 #: dfx-woo-role-changer-retroactive.php:280
 msgid "Run retroactive sync"
@@ -452,3 +452,15 @@ msgstr "<a href=\"%s\"><small>Desbloquear características Premium</small></a>"
 
 #~ msgid "DFX Automatic Role Changer for WooCommerce"
 #~ msgstr "DFX Automatic Role Changer for WooCommerce"
+
+#: dfx-woo-role-changer-retroactive.php
+msgid "past paid orders of products that grant a role (roles with an expiry period are skipped)"
+msgstr "pedidos pagados anteriores de productos que asignan un perfil (los perfiles con caducidad se omiten)"
+
+#: dfx-woo-role-changer-retroactive.php
+msgid "Only orders placed since"
+msgstr "Solo pedidos realizados desde"
+
+#: dfx-woo-role-changer-retroactive.php
+msgid "Leave it empty to go through every order. Set it if roles were removed by hand from customers who bought long ago, so they don't get them back. Memberships and subscriptions always use their current state."
+msgstr "Déjalo vacío para recorrer todos los pedidos. Ponlo si quitaste perfiles a mano a clientes que compraron hace tiempo, para que no los recuperen. Las membresías y suscripciones siempre usan su estado actual."

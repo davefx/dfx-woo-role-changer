@@ -301,7 +301,7 @@ msgid "Retroactive role sync"
 msgstr ""
 
 #: dfx-woo-role-changer-retroactive.php:235
-msgid "Nothing to sync from: neither MemberPress nor a supported subscription plugin is active."
+msgid "Nothing to sync yet: no product grants a role, and neither MemberPress nor a supported subscription plugin is active."
 msgstr ""
 
 #. translators: %d: number of mapped memberships
@@ -313,13 +313,13 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: dfx-woo-role-changer-retroactive.php:262
-msgid "No membership has a role mapping yet. Configure one on a membership edit screen first."
+msgid "Nothing to sync yet: no product grants a role and no membership has a role mapping. Configure one first."
 msgstr ""
 
 #. translators: %s: comma separated list of sources, e.g. "2 mapped MemberPress memberships, WooCommerce Subscriptions"
 #: dfx-woo-role-changer-retroactive.php:272
 #, php-format
-msgid "This aligns every existing user's roles with what they currently hold in: %s. It is safe to run more than once."
+msgid "This applies the role configuration to every existing user, from: %s. It is safe to run more than once."
 msgstr ""
 
 #: dfx-woo-role-changer-retroactive.php:280
@@ -440,4 +440,16 @@ msgstr ""
 #: dfx-woo-role-changer.php:725
 #, php-format
 msgid "<a href=\"%s\"><small>Unlock Premium Features</small></a>"
+msgstr ""
+
+#: dfx-woo-role-changer-retroactive.php
+msgid "past paid orders of products that grant a role (roles with an expiry period are skipped)"
+msgstr ""
+
+#: dfx-woo-role-changer-retroactive.php
+msgid "Only orders placed since"
+msgstr ""
+
+#: dfx-woo-role-changer-retroactive.php
+msgid "Leave it empty to go through every order. Set it if roles were removed by hand from customers who bought long ago, so they don't get them back. Memberships and subscriptions always use their current state."
 msgstr ""

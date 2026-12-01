@@ -5,7 +5,7 @@ Tags: membership, user roles, subscriptions, access control, restrict content
 Requires at least: 6.2
 Requires PHP: 8.0
 Tested up to: 7.1
-Stable tag: 20261201
+Stable tag: 20261202
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 Plugin URI: https://davefx.com/en/dfx-automatic-role-changer-for-woocommerce/
@@ -29,7 +29,7 @@ It also bridges [MemberPress](https://memberpress.com/) to WordPress roles: a me
 * *Premium*: Allows defining multiple roles per product.
 * *Premium*: Unlimited MemberPress levels, several roles per membership, and mapping of every membership state (pending, active, suspended, cancelled, expired).
 * *Premium*: Restricts your store by role — hides products and categories from the catalog and search, denies direct URL access, blocks add-to-cart, and sets per-role prices, payment gateways and shipping methods.
-* *Premium*: Retroactive sync — a batched admin tool that aligns the roles of members who already existed before the mapping was configured. Safe to re-run.
+* *Premium*: Retroactive sync — a batched admin tool that gives existing customers the roles their past orders, memberships and subscriptions should have granted, for stores that configured roles after selling or migrated from another platform. Safe to re-run.
 
 == Installation ==
 
@@ -114,6 +114,10 @@ Solution: Verify that the premium version is installed and active.
 
 Solution: Disable other role management plugins to check for compatibility issues.
 
+== Screenshots ==
+
+1. Choosing the role a product grants: "Assigned Role", in the General tab of the product's Product data box.
+
 == External services ==
 
 The plugin assigns roles without any external service. It uses two, and only in the cases described below.
@@ -147,6 +151,10 @@ Author: David Marín Carreño
 Website: [https://davefx.com/en/wordpress-plugins](https://davefx.com/en/wordpress-plugins)
 
 == Changelog ==
+
+= 20261202 =
+
+* *Premium*: the retroactive sync now also goes through past paid orders. Customers get the role set on the products they already bought, which covers stores that configured roles after selling for a while and stores migrated from another platform, where the orders came across but the roles did not. It follows the "grant moment" setting (a processing order counts only if roles are granted on payment or on processing), replays the oldest orders first so replace mode ends on the latest purchase, and only grants, never removes. Roles with an expiry period are skipped, because their expiry would otherwise start counting from today. Guest orders are skipped too, since there is no user to give the role to. An optional "Only orders placed since" date limits it to recent orders, for stores where roles were removed by hand from customers who bought long ago.
 
 = 20261201 =
 
