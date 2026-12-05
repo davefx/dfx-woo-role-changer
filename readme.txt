@@ -5,7 +5,7 @@ Tags: membership, user roles, subscriptions, access control, restrict content
 Requires at least: 6.2
 Requires PHP: 8.0
 Tested up to: 7.1
-Stable tag: 20261202
+Stable tag: 20261205
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 Plugin URI: https://davefx.com/en/dfx-automatic-role-changer-for-woocommerce/
@@ -120,7 +120,7 @@ Solution: Disable other role management plugins to check for compatibility issue
 
 == External services ==
 
-The plugin assigns roles without any external service. It uses two, and only in the cases described below.
+The plugin assigns roles without any external service. Two appear only in the cases described below.
 
 = Freemius =
 
@@ -134,7 +134,7 @@ Once you have opted in or activated a licence, the SDK keeps that information up
 
 = The "More plugins" section =
 
-The "More plugins" section of the plugin's settings (WooCommerce → Settings → Products) lists the author's other plugins. When an administrator opens it, the plugin downloads that list from `https://davefx.com/plugins.json`, at most once a week (every twelve hours while it cannot be reached, showing a copy bundled with the plugin meanwhile). The request carries no data about the site's users or its orders, and it identifies itself only as the library that makes it, not by the site's address. As with any web request, davefx.com's server receives the IP address of the server making it. Until the section is opened, no request is made. [Privacy policy](https://davefx.com/en/privacy-policy/).
+The "More plugins" section of the plugin's settings (WooCommerce → Settings → Products) lists the author's other plugins from a list included in this plugin; nothing is downloaded. When an administrator opens it, the browser shows those plugins' icons from WordPress.org (ps.w.org), as WordPress's own plugin installer does.
 
 == Support ==
 
@@ -151,6 +151,10 @@ Author: David Marín Carreño
 Website: [https://davefx.com/en/wordpress-plugins](https://davefx.com/en/wordpress-plugins)
 
 == Changelog ==
+
+= 20261205 =
+
+* The "More plugins" section no longer downloads anything: the list of the author's other plugins now comes only from a copy included in the plugin, so opening it makes no request to davefx.com. The list cached by earlier versions is deleted. The "External services" section of this readme is updated to match.
 
 = 20261202 =
 
