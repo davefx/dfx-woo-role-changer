@@ -265,16 +265,21 @@ if ( !class_exists( 'DfxWooRoleChangerMemberPress' ) ) {
             $multiple = false;
             foreach ( self::get_states() as $state ) {
                 $selected = $this->get_roles_for_state( $post->ID, $state );
-                $options = array_merge( [
-                    'none' => __( 'None', 'dfx-woo-role-changer' ),
-                ], DfxWooRoleChanger::grantable_roles( implode( ',', $selected ) ) );
-                printf( '<p><label for="%1$s"><strong>%2$s</strong></label><br>', esc_attr( 'dfxwcrc_mepr_role_' . $state ), esc_html( $labels[$state] ?? $state ) );
-                printf(
-                    '<select id="%1$s" name="%1$s%2$s" style="width:100%%"%3$s>',
-                    esc_attr( 'dfxwcrc_mepr_role_' . $state ),
-                    ( $multiple ? '[]' : '' ),
-                    ( $multiple ? ' multiple="multiple"' : '' )
-                );
+                $field = 'dfxwcrc_mepr_role_' . $state;
+                $options = DfxWooRoleChanger::grantable_roles( implode( ',', $selected ) );
+                printf( '<p><label for="%1$s"><strong>%2$s</strong></label><br>', esc_attr( $field ), esc_html( $labels[$state] ?? $state ) );
+                if ( $multiple ) {
+                    // An emptied multi-select is left out of the request, which would keep the old
+                    // roles: this marker always arrives, and is ignored when saving. "None" is the
+                    // empty selector's placeholder, so it can't sit beside a role.
+                    printf( '<input type="hidden" name="%s[]" value="none">', esc_attr( $field ) );
+                    printf( '<select id="%1$s" name="%1$s[]" class="wc-enhanced-select" multiple="multiple" data-placeholder="%2$s" style="width:100%%">', esc_attr( $field ), esc_attr__( 'None', 'dfx-woo-role-changer' ) );
+                } else {
+                    $options = array_merge( [
+                        'none' => __( 'None', 'dfx-woo-role-changer' ),
+                    ], $options );
+                    printf( '<select id="%1$s" name="%1$s" style="width:100%%">', esc_attr( $field ) );
+                }
                 foreach ( $options as $slug => $label ) {
                     printf(
                         '<option value="%s"%s>%s</option>',

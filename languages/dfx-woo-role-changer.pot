@@ -456,3 +456,6 @@ msgstr ""
 
 msgid "No restriction"
 msgstr ""
+
+msgid "Assigned Role"
+msgstr ""

@@ -3,7 +3,7 @@
 /**
  * Plugin Name: Membership & User Roles for WooCommerce (Automatic Role Changer)
  * Description: Sync user roles with memberships and subscriptions. Grant access on purchase, revoke on expiry, and restrict your store by role.
- * Version:     20261212
+ * Version:     20261212.1
  * Author:      David Marín Carreño
  * Author URI:  https://davefx.com
  * Text Domain: dfx-woo-role-changer
@@ -28,7 +28,7 @@
  * write to the Free Software Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301 USA
  *
  * @package   DFX-Woo-Role-Changer
- * @version   20261212
+ * @version   20261212.1
  * @author    David Marín Carreño <davefx@davefx.com>
  * @copyright Copyright (c) 2020-2025 David Marín Carreño
  * @link      https://davefx.com
@@ -36,7 +36,7 @@
  *
  */
 defined( 'ABSPATH' ) or die( 'No script kiddies please!' );
-const DFX_WOO_ROLE_CHANGER_VERSION = '20261212';
+const DFX_WOO_ROLE_CHANGER_VERSION = '20261212.1';
 if ( function_exists( 'dfx_woo_role_changer_fs' ) ) {
     dfx_woo_role_changer_fs()->set_basename( false, __FILE__ );
 } else {
@@ -309,6 +309,29 @@ if ( !class_exists( 'DfxWooRoleChanger' ) ) {
         }
 
         /**
+         * A role's name as the admin sees it ("Club member", translated), for order notes.
+         * Falls back to the slug for a role that no longer exists.
+         *
+         * @param string $role Role slug.
+         *
+         * @return string
+         */
+        public static function role_label( $role ) {
+            $names = self::role_names();
+            return ( isset( $names[$role] ) ? $names[$role] : (string) $role );
+        }
+
+        /**
+         * Every role's name in the admin's language, as the users list shows them. wp_roles()
+         * holds them untranslated ("Customer" on a Spanish site).
+         *
+         * @return array Role slug => translated name, in wp_roles() order.
+         */
+        public static function role_names() {
+            return array_map( 'translate_user_role', wp_roles()->get_names() );
+        }
+
+        /**
          * Roles the current user may configure a product or membership to grant.
          *
          * Configuring a role here hands it to whoever buys, the buyer included,
@@ -330,7 +353,7 @@ if ( !class_exists( 'DfxWooRoleChanger' ) ) {
          * @return array Role slug => name, in wp_roles() order.
          */
         public static function grantable_roles( $stored = '' ) {
-            $all = wp_roles()->get_names();
+            $all = self::role_names();
             $allowed = array();
             if ( current_user_can( 'promote_users' ) || current_user_can( 'edit_users' ) ) {
                 if ( !function_exists( 'get_editable_roles' ) ) {
@@ -472,7 +495,7 @@ if ( !class_exists( 'DfxWooRoleChanger' ) ) {
             woocommerce_wp_select( apply_filters( 'dfx_wrc_role_selector_args', array(
                 'id'          => 'dfxwcrc_role_assignment',
                 'value'       => get_post_meta( get_the_ID(), '_dfxwcrc_role_assignment', true ) ?? 'none',
-                'label'       => 'Assigned Role',
+                'label'       => __( 'Assigned Role', 'dfx-woo-role-changer' ),
                 'desc_tip'    => true,
                 'description' => $description,
                 'options'     => $options,
@@ -722,7 +745,7 @@ if ( !class_exists( 'DfxWooRoleChanger' ) ) {
                 $note .= sprintf( 
                     /* translators: 1: role name, 2: user login */
                     __( 'Added role "%1$s" to user "%2$s"', 'dfx-woo-role-changer' ),
-                    $new_role,
+                    esc_html( self::role_label( $new_role ) ),
                     $user->user_login
                  );
                 $order->add_order_note( $note );
@@ -804,7 +827,7 @@ if ( !class_exists( 'DfxWooRoleChanger' ) ) {
                 $note .= sprintf( 
                     /* translators: 1: role name, 2: user login */
                     __( 'Removed role "%1$s" from user "%2$s".', 'dfx-woo-role-changer' ),
-                    $role,
+                    esc_html( self::role_label( $role ) ),
                     $user->user_login
                  );
                 $order->add_order_note( $note );

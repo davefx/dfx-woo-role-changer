@@ -467,3 +467,6 @@ msgstr "Déjalo vacío para recorrer todos los pedidos. Ponlo si quitaste perfil
 
 msgid "No restriction"
 msgstr "Sin restricción"
+
+msgid "Assigned Role"
+msgstr "Perfil asignado"

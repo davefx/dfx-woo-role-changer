@@ -5,7 +5,7 @@ Tags: membership, user roles, subscriptions, access control, restrict content
 Requires at least: 6.2
 Requires PHP: 8.0
 Tested up to: 7.1
-Stable tag: 20261212
+Stable tag: 20261212.1
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 Plugin URI: https://davefx.com/en/dfx-automatic-role-changer-for-woocommerce/
@@ -151,6 +151,13 @@ Author: David Marín Carreño
 Website: [https://davefx.com/en/wordpress-plugins](https://davefx.com/en/wordpress-plugins)
 
 == Changelog ==
+
+= 20261212.1 =
+
+* *Premium*: a product restricted to some roles opened as a 404 for everyone else even when "Redirect to the shop" was chosen. Its address now resolves to the product again, so the visitor is sent to the shop as configured.
+* *Premium*: a guest redirected away from a restricted product now sees the "You don't have access to that product." notice in the shop. It was lost because WooCommerce had not started a session for the guest yet.
+* *Premium*: the role selectors on MemberPress memberships are now searchable selectors in which each role can be removed with its own ×.
+* Role names in the product fields, the restriction settings and the order notes now appear translated, as they do in the Users screen, and the "Assigned Role" label can be translated too.
 
 = 20261212 =
 
