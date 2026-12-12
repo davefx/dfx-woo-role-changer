@@ -464,3 +464,6 @@ msgstr "Solo pedidos realizados desde"
 #: dfx-woo-role-changer-retroactive.php
 msgid "Leave it empty to go through every order. Set it if roles were removed by hand from customers who bought long ago, so they don't get them back. Memberships and subscriptions always use their current state."
 msgstr "Déjalo vacío para recorrer todos los pedidos. Ponlo si quitaste perfiles a mano a clientes que compraron hace tiempo, para que no los recuperen. Las membresías y suscripciones siempre usan su estado actual."
+
+msgid "No restriction"
+msgstr "Sin restricción"

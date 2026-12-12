@@ -453,3 +453,6 @@ msgstr ""
 #: dfx-woo-role-changer-retroactive.php
 msgid "Leave it empty to go through every order. Set it if roles were removed by hand from customers who bought long ago, so they don't get them back. Memberships and subscriptions always use their current state."
 msgstr ""
+
+msgid "No restriction"
+msgstr ""

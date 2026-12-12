@@ -5,7 +5,7 @@ Tags: membership, user roles, subscriptions, access control, restrict content
 Requires at least: 6.2
 Requires PHP: 8.0
 Tested up to: 7.1
-Stable tag: 20261205
+Stable tag: 20261212
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 Plugin URI: https://davefx.com/en/dfx-automatic-role-changer-for-woocommerce/
@@ -151,6 +151,10 @@ Author: David Marín Carreño
 Website: [https://davefx.com/en/wordpress-plugins](https://davefx.com/en/wordpress-plugins)
 
 == Changelog ==
+
+= 20261212 =
+
+* *Premium*: the "Restrict to roles" field on products and product categories is now a searchable selector in which each role can be removed with its own ×. With a plain list, taking off the last role needed a Ctrl+click (Cmd+click on a Mac), which made a restriction look impossible to clear.
 
 = 20261205 =
 
