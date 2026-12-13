@@ -53,8 +53,10 @@ It also bridges [MemberPress](https://memberpress.com/) to WordPress roles: a me
 * Edit a product from your catalog.
 * Choose the role (or several roles *PREMIUM*) to assign when the product is purchased.
 * *Premium*: Define a role validity period in days after the purchase.
-* In WooCommerce > Settings > Role Changer you can configure advanced settings to fine-tune role assignments, such as defining if the new role must be added to the user, or if the new role should just replace the previous one.
+* In WooCommerce > Settings > Products you can configure advanced settings to fine-tune role assignments, such as defining if the new role must be added to the user, or if the new role should just replace the previous one.
 * Save changes.
+
+The [user manual](https://davefx.com/en/wordpress-plugins/dfx-automatic-role-changer-for-woocommerce/manual/) explains every setting step by step, with screenshots. It is also available [in Spanish](https://davefx.com/es/plugins-de-wordpress/dfx-automatic-role-changer-para-woocommerce/manual/).
 
 == Premium Features ==
 
@@ -98,6 +100,10 @@ In the Premium version you can assign multiple roles. Users will gain all assign
 
 Visit the [official plugin page](https://davefx.com/en/dfx-automatic-role-changer-for-woocommerce/) to purchase the premium version. After purchasing, install and activate it like the free version.
 
+= 5. Is there a user manual? =
+
+Yes. The [user manual](https://davefx.com/en/wordpress-plugins/dfx-automatic-role-changer-for-woocommerce/manual/) covers every feature, free and premium, with screenshots: role assignment, expiring roles, subscriptions, MemberPress, store restrictions by role and the retroactive sync. There is also a [Spanish version](https://davefx.com/es/plugins-de-wordpress/dfx-automatic-role-changer-para-woocommerce/manual/).
+
 == Troubleshooting ==
 
 = Common Issues =
@@ -138,7 +144,7 @@ The "More plugins" section of the plugin's settings (WooCommerce â†’ Settings â†
 
 == Support ==
 
-For support, visit the plugin support forum.
+Most questions are answered in the [user manual](https://davefx.com/en/wordpress-plugins/dfx-automatic-role-changer-for-woocommerce/manual/) ([Spanish version](https://davefx.com/es/plugins-de-wordpress/dfx-automatic-role-changer-para-woocommerce/manual/)). For anything else, visit the plugin support forum.
 
 == License ==
 
