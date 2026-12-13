@@ -4,7 +4,7 @@ Donate link: https://paypal.me/davefx
 Tags: membership, user roles, subscriptions, access control, restrict content
 Requires at least: 6.2
 Requires PHP: 8.0
-Tested up to: 7.1
+Tested up to: 7.2
 Stable tag: 20261212.1
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -36,7 +36,7 @@ It also bridges [MemberPress](https://memberpress.com/) to WordPress roles: a me
 = Prerequisites =
 
 * WordPress 6.2 or higher.
-* WooCommerce 8.0 or higher (tested up to version 11.0).
+* WooCommerce 8.0 or higher (tested up to version 11.3).
 
 = Steps =
 
